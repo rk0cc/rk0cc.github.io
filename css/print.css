@@ -1,9 +1,9 @@
-nav.navbar button.navbar-toggler,
-nav.navbar div#navbarNav {
+nav.navbar,
+.print-hide {
     display: none;
 }
 
-div.forbid-page-breaking {
+.forbid-page-breaking {
     page-break-inside: avoid;
     break-inside: avoid-page;
 }

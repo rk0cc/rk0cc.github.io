@@ -50,6 +50,7 @@
     --m-surface-container-highest: rgb(218 230 209);
     --bs-primary: var(--m-primary-container);
     --bs-secondary: var(--m-secondary-container);
+    --bs-tertiary: var(--m-tertiary-container);
 }
 
 .btn {

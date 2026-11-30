@@ -19,7 +19,8 @@ Disallow: /
 
 User-agent: ia_archiver
 User-agent: archive.org_bot
-Allow: /
+Disallow: /cv.html
 
 User-agent: *
 Disallow: /assets/thirdparty/
+Disallow: /cv.html
