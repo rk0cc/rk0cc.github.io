@@ -72,8 +72,9 @@
 
 <body>
     <nav class="navbar fixed-bottom">
-        <div class="container-fluid">
+        <div class="container-fluid d-flex justify-content-between">
             <a class="btn btn-secondary" href="index.html">Back</a>
+            <button id="print-caller" class="btn btn-primary" type="button">Print</button>
         </div>
     </nav>
     <div class="cv d-flex flex-column flex-sm-row">
@@ -151,6 +152,13 @@
     <script>
         (function () {
             const navbarDOM = document.querySelector("body > nav.navbar");
+            const printBtn = document.querySelector("body > nav.navbar button#print-caller");
+
+            if (printBtn) {
+                printBtn.addEventListener("click", function () {
+                    window.print();
+                });
+            }
 
             function calcNavbarOffset() {
                 document.documentElement.style.setProperty("--navbar-offset", `${navbarDOM.offsetHeight}px`);
