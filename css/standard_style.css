@@ -1,4 +1,4 @@
 @import "colours.css";
 @import "fonts.css";
 @import "theme_filter.css" screen;
-@import "print.css" print;
+@import "print.css";

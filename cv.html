@@ -8,12 +8,18 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/css/bootstrap.min.css"
         integrity="sha512-2bBQCjcnw658Lho4nlXJcc6WkV/UxpE/sAokbXPxQNGqmNdQrWqtw26Ns9kFF/yG792pKR1Sx8/Y1Lf1XN4GKA=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mdui/2.1.5/mdui.min.css"
+        integrity="sha512-Xv1pei+ZNm4PfAo6Ofv8RyA1ugrPXWuokvae8c+lPJduZ+VxBpY8nRHaA8FMKdXQh3VhzBHpaTpW4/se6I76ow=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
         integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
         crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="css/standard_style.css" />
     <link rel="icon" href="favicon.ico">
     <style>
+        /* Material Icon */
+        @import url('https://fonts.googleapis.com/icon?family=Material+Icons&family=Material+Icons+Outlined&family=Material+Icons+Round&family=Material+Icons+Sharp&family=Material+Icons+Two+Tone');
+
         @media print {
             @page {
                 size: A4 portrait;
@@ -21,8 +27,30 @@
             }
 
             html {
-                font-size: 12px;
+                font-size: 12px !important;
             }
+        }
+
+        :root {
+            --mdui-color-primary-light: 0 110 6;
+            --mdui-color-secondary-light: 180 0 103;
+            --mdui-color-tertiary-light: 0 105 113;
+            --mdui-color-primary-container-light: 51 255 51;
+            --mdui-color-secondary-container-light: 223 11 129;
+            --mdui-color-tertiary-container-light: 125 243 255;
+            --mdui-color-primary-dark: var(--mdui-color-primary-light);
+            --mdui-color-secondary-dark: var(--mdui-color-secondary-light);
+            --mdui-color-tertiary-dark: var(--mdui-color-tertiary-light);
+            --mdui-color-primary-container-dark: var(--mdui-color-primary-container-light);
+            --mdui-color-secondary-container-dark: var(--mdui-color-secondary-container-light);
+            --mdui-color-tertiary-container-dark: var(--mdui-color-tertiary-container-light);
+        }
+
+        nav.m-fab-container {
+            position: fixed;
+            bottom: var(--navbar-offset);
+            right: 0;
+            z-index: 1031;
         }
 
         div.cv>aside.side-info {
@@ -48,11 +76,22 @@
             font-size: 1.5rem;
         }
 
+        div.cv>div.cv-context-container div.timeline-component>div.timeline-visual {
+            user-select: none;
+        }
 
         @media (min-width: 576px) {
             div.cv {
-                min-height: calc(100vh - 0.25rem) !important;
+                /* Subtract 1 pixel to prevent print unwanted page if content is not sufficient large */
+                min-height: calc(100vh - 1px) !important;
                 height: 100%;
+            }
+
+            @media screen {
+                div.cv>aside.side-info>div.side-info-context {
+                    position: sticky;
+                    top: 0.5rem;
+                }
             }
         }
 
@@ -63,11 +102,28 @@
         }
 
         @media print {
+            div.cv>aside.side-info {
+                position: relative;
+            }
+
+            div.cv>aside.side-info::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                right: 0;
+                top: calc(100% - 1px);
+                height: 100vh;
+                background-color: var(--m-primary-fixed);
+            }
+
             div.cv>aside.side-info a.media-link {
                 text-decoration: none;
             }
         }
     </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mdui/2.1.5/mdui.global.min.js"
+        integrity="sha512-yEmvcRgn9yzgnuWrTZ1sO3VKxPF3yjqkBnOjz51zsmkbjAkOp1EwZVvRofQ666BOYhgP1hhMOwP5lOQo5Inncw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 </head>
 
 <body>
@@ -77,69 +133,354 @@
             <button id="print-caller" class="btn btn-primary" type="button">Print</button>
         </div>
     </nav>
+    <nav class="m-fab-container m-3 m-lg-4">
+        <mdui-dropdown placement="top-end">
+            <mdui-fab icon="menu" variant="tertiary" size="small" slot="trigger" extended>Content</mdui-fab>
+            <mdui-menu>
+                <mdui-menu-item href="#skills">
+                    Skills
+                    <mdui-menu-item slot="submenu" href="#program_lang">Programming languages</mdui-menu-item>
+                    <mdui-menu-item slot="submenu" href="#software">Software</mdui-menu-item>
+                    <mdui-menu-item slot="submenu" href="#hardware">Hardware</mdui-menu-item>
+                </mdui-menu-item>
+                <mdui-menu-item href="#academic">Academic records</mdui-menu-item>
+                <mdui-menu-item href="#work">Work experiences</mdui-menu-item>
+            </mdui-menu>
+        </mdui-dropdown>
+    </nav>
     <div class="cv d-flex flex-column flex-sm-row">
-        <aside class="side-info align-self-strech m-0 p-2">
-            <div
-                class="d-flex flex-row flex-sm-column align-items-center align-items-sm-end justify-content-evenly justify-content-sm-start">
-                <div class="w-sm-100 m-2 text-center">
-                    <img class="img-thumbnail" src="assets/logo.svg" />
+        <aside class="side-info align-self-strech colourise-print-background">
+            <div class="side-info-context m-2">
+                <div
+                    class="d-flex flex-row flex-sm-column align-items-center align-items-sm-end justify-content-evenly justify-content-sm-start">
+                    <div class="w-sm-100 m-2 text-center">
+                        <img class="img-thumbnail" src="assets/logo.svg" />
+                    </div>
+                    <div class="mx-2">
+                        <h1 class="display-4 text-sm-end fw-bold">Cyrus Chan</h1>
+                        <h2 class="fs-3 text-sm-end fw-medium">&quot;rk0cc&quot;</h2>
+                    </div>
                 </div>
-                <div class="mx-2">
-                    <h1 class="display-4 text-sm-end fw-bold">Cyrus Chan</h1>
-                    <h2 class="fs-3 text-sm-end fw-medium">&quot;rk0cc&quot;</h2>
+                <div
+                    class="d-flex flex-row flex-sm-column align-items-center align-items-sm-start align-items-lg-end justify-content-evenly justify-content-sm-start mx-2">
+                    <a class="d-flex flex-row align-items-center media-link" href="mailto:rk0ccsns@proton.me">
+                        <span class="media-link-icon">
+                            <i class="fa-regular fa-envelope"></i>
+                        </span>
+                        <span class="d-none d-sm-inline">rk0ccsns&commat;proton.me</span>
+                    </a>
+                    <a class="d-flex flex-row align-items-center media-link"
+                        href="https://www.linkedin.com/in/chan-cyrus-rk0cc/">
+                        <span class="media-link-icon">
+                            <i class="fa-brands fa-linkedin"></i>
+                        </span>
+                        <span class="d-none d-sm-inline">Cyrus &lpar;rk0cc&rpar; Chan</span>
+                    </a>
+                    <a class="d-flex flex-row align-items-center media-link" href="https://github.com/rk0cc/">
+                        <span class="media-link-icon">
+                            <i class="fa-brands fa-github"></i>
+                        </span>
+                        <span class="d-none d-sm-inline">rk0cc</span>
+                    </a>
+                    <a class="d-flex flex-row align-items-center media-link" href="https://x.com/rk0cc_osp">
+                        <span class="media-link-icon">
+                            <i class="fa-brands fa-x-twitter"></i>
+                        </span>
+                        <span class="d-none d-sm-inline">rk0cc Open Source</span>
+                    </a>
                 </div>
-            </div>
-            <div
-                class="d-flex flex-row flex-sm-column align-items-center align-items-sm-start align-items-lg-end justify-content-evenly justify-content-sm-start mx-2">
-                <a class="d-flex flex-row align-items-center media-link" href="mailto:rk0ccsns@proton.me">
-                    <span class="media-link-icon">
-                        <i class="fa-regular fa-envelope"></i>
-                    </span>
-                    <span class="d-none d-sm-inline">rk0ccsns&commat;proton.me</span>
-                </a>
-                <a class="d-flex flex-row align-items-center media-link"
-                    href="https://www.linkedin.com/in/chan-cyrus-rk0cc/">
-                    <span class="media-link-icon">
-                        <i class="fa-brands fa-linkedin"></i>
-                    </span>
-                    <span class="d-none d-sm-inline">Cyrus &lpar;rk0cc&rpar; Chan</span>
-                </a>
-                <a class="d-flex flex-row align-items-center media-link" href="https://github.com/rk0cc/">
-                    <span class="media-link-icon">
-                        <i class="fa-brands fa-github"></i>
-                    </span>
-                    <span class="d-none d-sm-inline">rk0cc</span>
-                </a>
-                <a class="d-flex flex-row align-items-center media-link" href="https://x.com/rk0cc_osp">
-                    <span class="media-link-icon">
-                        <i class="fa-brands fa-x-twitter"></i>
-                    </span>
-                    <span class="d-none d-sm-inline">rk0cc Open Source</span>
-                </a>
             </div>
         </aside>
         <div class="cv-context-container">
             <article class="my-1 mx-3">
-                <div class="card text-bg-warning m-4 print-hide">
-                    <div class="card-body">
-                        <h5 class="card-title fw-bold">Personal information has been redacted in this CV</h5>
-                        <p class="card-text">This CV aims to list my academic and work experiences as well as technical
-                            skills with minimise risk of privacy exposure in short-term information gathering.
-                            Ideally, the completed CV should only available for employers through job application
-                            platforms &lpar;i.e.: LinkedIn, JobsDB&rpar; or e-mail.</p>
+                <div class="print-hide">
+                    <div class="card text-bg-warning m-4">
+                        <div class="card-body">
+                            <h6 class="card-title fw-bold fs-5">Personal information has been redacted in this CV</h6>
+                            <p class="card-text">This CV aims to list my academic and work experiences as well as
+                                technical
+                                skills to minimise risk of privacy exposure in short-term information gathering.
+                                Ideally, the completed CV should only available for employers through job application
+                                platforms &lpar;i.e.: LinkedIn, JobsDB&rpar; or e-mail.</p>
+                        </div>
                     </div>
+                    <hr />
                 </div>
-                <hr class="print-hide" />
-                <section class="my-2 my-lg-4 mx-0 mx-lg-4">
-                    <h3 class="display-6 mb-2">Academic records</h3>
+                <section class="my-2 my-lg-4 mx-0 mx-lg-4" id="skills">
+                    <div class="forbid-page-breaking">
+                        <h3 class="display-6 mb-2 section-title">Skills</h3>
+                    </div>
                 </section>
-                <section class="my-2 my-lg-4 mx-0 mx-lg-4">
-                    <h3 class="display-6 mb-2">Work experiences</h3>
+                <section class="my-2 my-lg-4 mx-0 mx-lg-4" id="academic">
+                    <div class="forbid-page-breaking">
+                        <h3 class="display-6 mb-2 section-title">Academic records</h3>
+                        <div class="row timeline-component forbid-page-breaking">
+                            <div class="col-auto text-center flex-column d-none d-sm-flex timeline-visual">
+                                <div class="row h-50">
+                                    <div class="col">&nbsp;</div>
+                                    <div class="col">&nbsp;</div>
+                                </div>
+                                <h6 class="m-2 fs-5">
+                                    <span
+                                        class="badge rounded-pill bg-dark-subtle border colourise-print-background">&nbsp;</span>
+                                </h6>
+                                <div class="row h-50">
+                                    <div class="col border-end">&nbsp;</div>
+                                    <div class="col">&nbsp;</div>
+                                </div>
+                            </div>
+                            <div class="col py-2 timeline-card-container">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <span class="text-muted m-0 fs-6">
+                                            <time datetime="2022-08-29">August 2022</time>
+                                            &nbsp;&ndash;&nbsp;
+                                            <time datetime="2027-02-01">February 2027</time>
+                                        </span>
+                                        <h4 class="card-title fs-3 mb-2">Bachelor of Information Engineering</h4>
+                                        <h5 class="card-subtitle fs-4 mb-2 text-muted">City University of Hong Kong</h5>
+                                        <h5 class="card-subtitle mb-2 text-muted">Classification: &lpar;Ongoing&rpar;
+                                        </h5>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row timeline-component forbid-page-breaking">
+                        <div class="col-auto text-center flex-column d-none d-sm-flex timeline-visual">
+                            <div class="row h-50">
+                                <div class="col border-end">&nbsp;</div>
+                                <div class="col">&nbsp;</div>
+                            </div>
+                            <h6 class="m-2 fs-5">
+                                <span
+                                    class="badge rounded-pill bg-dark-subtle border colourise-print-background">&nbsp;</span>
+                            </h6>
+                            <div class="row h-50">
+                                <div class="col border-end">&nbsp;</div>
+                                <div class="col">&nbsp;</div>
+                            </div>
+                        </div>
+                        <div class="col py-2 timeline-card-container">
+                            <div class="card">
+                                <div class="card-body">
+                                    <span class="text-muted m-0 fs-6">
+                                        <time datetime="2021-06-22">June 2021</time>
+                                        &nbsp;&ndash;&nbsp;
+                                        <time datetime="2022-08-28">August 2022</time>
+                                    </span>
+                                    <h4 class="card-title fs-3 mb-2 text-muted">&lpar;Gap Year&rpar;</h4>
+                                    <p class="text-muted"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row timeline-component forbid-page-breaking">
+                        <div class="col-auto text-center flex-column d-none d-sm-flex timeline-visual">
+                            <div class="row h-50">
+                                <div class="col border-end">&nbsp;</div>
+                                <div class="col">&nbsp;</div>
+                            </div>
+                            <h6 class="m-2 fs-5">
+                                <span
+                                    class="badge rounded-pill bg-dark-subtle border colourise-print-background">&nbsp;</span>
+                            </h6>
+                            <div class="row h-50">
+                                <div class="col border-end">&nbsp;</div>
+                                <div class="col">&nbsp;</div>
+                            </div>
+                        </div>
+                        <div class="col py-2 timeline-card-container">
+                            <div class="card">
+                                <div class="card-body">
+                                    <span class="text-muted m-0 fs-6">
+                                        <time datetime="2019-09-01">September 2019</time>
+                                        &nbsp;&ndash;&nbsp;
+                                        <time datetime="2021-06-20">June 2021</time>
+                                    </span>
+                                    <h4 class="card-title fs-3 mb-2">Higher Diploma of Software Engineering</h4>
+                                    <h5 class="card-subtitle fs-4 mb-2 text-muted">Hong Kong Institute of Vocational
+                                        Education &lpar;Chai Wan&rpar;</h5>
+                                    <h5 class="card-subtitle mb-2 text-muted">Classification: Credit</h5>
+                                    <p></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row timeline-component forbid-page-breaking">
+                        <div class="col-auto text-center flex-column d-none d-sm-flex timeline-visual">
+                            <div class="row h-50">
+                                <div class="col border-end">&nbsp;</div>
+                                <div class="col">&nbsp;</div>
+                            </div>
+                            <h6 class="m-2 fs-5">
+                                <span
+                                    class="badge rounded-pill bg-dark-subtle border colourise-print-background">&nbsp;</span>
+                            </h6>
+                            <div class="row h-50">
+                                <div class="col border-end">&nbsp;</div>
+                                <div class="col">&nbsp;</div>
+                            </div>
+                        </div>
+                        <div class="col py-2 timeline-card-container">
+                            <div class="card">
+                                <div class="card-body">
+                                    <span class="text-muted m-0 fs-6">
+                                        <time datetime="2017-09-01">September 2017</time>
+                                        &nbsp;&ndash;&nbsp;
+                                        <time datetime="2019-07-10">July 2019</time>
+                                    </span>
+                                    <h4 class="card-title fs-3 mb-2">Certificate in Computer Game and Animation
+                                        Design</h4>
+                                    <h5 class="card-subtitle fs-4 mb-2 text-muted">Hong Kong Institute of Vocational
+                                        Education &lpar;Lee Wai Lee&rpar;</h5>
+                                    <h5 class="card-subtitle mb-2 text-muted">Classification: Attained with
+                                        Distinction &lpar;I&rpar;</h5>
+                                    <p>This certificate is apart from Apply Learning Subject in HKDSE.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row timeline-component forbid-page-breaking">
+                        <div class="col-auto text-center flex-column d-none d-sm-flex timeline-visual">
+                            <div class="row h-50">
+                                <div class="col border-end">&nbsp;</div>
+                                <div class="col">&nbsp;</div>
+                            </div>
+                            <h6 class="m-2 fs-5">
+                                <span
+                                    class="badge rounded-pill bg-dark-subtle border colourise-print-background">&nbsp;</span>
+                            </h6>
+                            <div class="row h-50">
+                                <div class="col">&nbsp;</div>
+                                <div class="col">&nbsp;</div>
+                            </div>
+                        </div>
+                        <div class="col py-2 timeline-card-container">
+                            <div class="card">
+                                <div class="card-body">
+                                    <span class="text-muted m-0 fs-6">
+                                        <time datetime="2013-09-01">September 2013</time>
+                                        &nbsp;&ndash;&nbsp;
+                                        <time datetime="2019-07-12">July 2019</time>
+                                    </span>
+                                    <h4 class="card-title fs-3 mb-2">Hong Kong Diploma of Secondary Education</h4>
+                                    <h5 class="card-subtitle fs-4 mb-2 text-muted">&lpar;Local aided school&rpar;
+                                    </h5>
+                                    <h5 class="card-subtitle mb-2 text-muted">
+                                        Classification:
+                                        <div class="row">
+                                            <div class="col-12 col-md-9 col-xl-6">
+                                                <ul class="list-group list-group-flush m-2">
+                                                    <li class="list-group-item">
+                                                        <div class="d-flex flex-row justify-content-between">
+                                                            <span class="fw-bold">Subjects</span>
+                                                            <span class="fw-bold">Grade</span>
+                                                        </div>
+                                                    </li>
+                                                    <li class="list-group-item">
+                                                        <div class="d-flex flex-row justify-content-between">
+                                                            <span>Chinese</span>
+                                                            <span>2</span>
+                                                        </div>
+                                                    </li>
+                                                    <li class="list-group-item">
+                                                        <div class="d-flex flex-row justify-content-between">
+                                                            <span>English</span>
+                                                            <span>2</span>
+                                                        </div>
+                                                    </li>
+                                                    <li class="list-group-item">
+                                                        <div class="d-flex flex-row justify-content-between">
+                                                            <span>Mathmatic &lpar;Compulsory&rpar;</span>
+                                                            <span>3</span>
+                                                        </div>
+                                                    </li>
+                                                    <li class="list-group-item">
+                                                        <div class="d-flex flex-row justify-content-between">
+                                                            <span>Liberal Studies</span>
+                                                            <span>3</span>
+                                                        </div>
+                                                    </li>
+                                                    <li class="list-group-item">
+                                                        <div class="d-flex flex-row justify-content-between">
+                                                            <span>
+                                                                <abbr title="Combine">Comb.</abbr>
+                                                                science&nbsp;&lpar;
+                                                                <abbr title="chemistry">chem.</abbr>
+                                                                &amp;
+                                                                <abbr title="biology">bio.</abbr>
+                                                                &rpar;
+                                                            </span>
+                                                            <span>3</span>
+                                                        </div>
+                                                    </li>
+                                                    <li class="list-group-item">
+                                                        <div class="d-flex flex-row justify-content-between">
+                                                            <span>Physics</span>
+                                                            <span>3</span>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </section>
-                <section class="my-2 my-lg-4 mx-0 mx-lg-4">
-                    <h3 class="display-6 mb-2">Skills</h3>
+                <section class="my-2 my-lg-4 mx-0 mx-lg-4" id="work">
+                    <div class="forbid-page-breaking">
+                        <h3 class="display-6 mb-2 section-title">Work experiences</h3>
+                        <div class="row timeline-component forbid-page-breaking">
+                            <div class="col-auto text-center flex-column d-none d-sm-flex timeline-visual">
+                                <div class="row h-50">
+                                    <div class="col">&nbsp;</div>
+                                    <div class="col">&nbsp;</div>
+                                </div>
+                                <h6 class="m-2 fs-5">
+                                    <span
+                                        class="badge rounded-pill bg-dark-subtle border colourise-print-background">&nbsp;</span>
+                                </h6>
+                                <div class="row h-50">
+                                    <div class="col">&nbsp;</div>
+                                    <div class="col">&nbsp;</div>
+                                </div>
+                            </div>
+                            <div class="col py-2 timeline-card-container">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <span class="text-muted m-0 fs-6">
+                                            <time datetime="2020-08">August 2020</time>
+                                            &nbsp;&ndash;&nbsp;
+                                            <time datetime="2020-11">November 2020</time>
+                                        </span>
+                                        <h4 class="card-title fs-3 mb-2">Python Developer</h4>
+                                        <h5 class="card-subtitle fs-4 mb-2 text-muted">Caretech System Limited</h5>
+                                        <h5 class="card-subtitle mb-2 text-muted">Internship</h5>
+                                        <p class="card-text">Develop a greeting robot as demonstrations of Department of
+                                            Data Science at Hong Kong Shue Yan University, which was newly established
+                                            at that year.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </section>
             </article>
+            <footer class="text-center forbid-page-breaking">
+                <p class="my-2 show-when-print">This page is created in HTML purely, with theming of <a
+                        href="https://getbootstrap.com">Bootstrap</a> and <a href="https://www.mdui.org/en/">MDUI</a>
+                </p>
+            </footer>
+            <div class="card text-bg-danger m-4 show-when-print colourise-print-background" style="break-before: page;">
+                <div class="card-body">
+                    <h6 class="card-title fw-medium display-6 text-center">
+                        Exclude this and following pages before printing
+                    </h6>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -151,8 +492,8 @@
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script>
         (function () {
-            const navbarDOM = document.querySelector("body > nav.navbar");
-            const printBtn = document.querySelector("body > nav.navbar button#print-caller");
+            const navbarDOM = document.querySelector("body>nav.navbar");
+            const printBtn = document.querySelector("body>nav.navbar button#print-caller");
 
             if (printBtn) {
                 printBtn.addEventListener("click", function () {
@@ -161,7 +502,7 @@
             }
 
             function calcNavbarOffset() {
-                document.documentElement.style.setProperty("--navbar-offset", `${navbarDOM.offsetHeight}px`);
+                document.documentElement.style.setProperty("--navbar-offset", `${navbarDOM.offsetHeight}px`, "important");
             }
 
             window.addEventListener("resize", calcNavbarOffset);

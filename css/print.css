@@ -1,9 +1,23 @@
-nav.navbar,
-.print-hide {
+.show-when-print {
     display: none;
 }
 
-.forbid-page-breaking {
-    page-break-inside: avoid;
-    break-inside: avoid-page;
+@media print {
+    nav,
+    .print-hide {
+        display: none !important;
+    }
+
+    .forbid-page-breaking {
+        page-break-inside: avoid;
+        break-inside: avoid-page;
+    }
+
+    .colourise-print-background {
+        print-color-adjust: exact !important;
+    }
+
+    .show-when-print {
+        display: revert !important;
+    }
 }
