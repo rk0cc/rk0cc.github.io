@@ -25,21 +25,6 @@
             }
         }
 
-        :root {
-            --mdui-color-primary-light: 0 110 6;
-            --mdui-color-secondary-light: 180 0 103;
-            --mdui-color-tertiary-light: 0 105 113;
-            --mdui-color-primary-container-light: 51 255 51;
-            --mdui-color-secondary-container-light: 223 11 129;
-            --mdui-color-tertiary-container-light: 125 243 255;
-            --mdui-color-primary-dark: var(--mdui-color-primary-light);
-            --mdui-color-secondary-dark: var(--mdui-color-secondary-light);
-            --mdui-color-tertiary-dark: var(--mdui-color-tertiary-light);
-            --mdui-color-primary-container-dark: var(--mdui-color-primary-container-light);
-            --mdui-color-secondary-container-dark: var(--mdui-color-secondary-container-light);
-            --mdui-color-tertiary-container-dark: var(--mdui-color-tertiary-container-light);
-        }
-
         nav.m-fab-container {
             position: fixed;
             bottom: var(--navbar-offset);
@@ -74,6 +59,15 @@
             user-select: none;
         }
 
+        div.canvas-wrapper {
+            min-height: 37.5vh;
+            max-height: 40vh;
+        }
+
+        div.canvas-side-note {
+            width: 100%;
+        }
+
         @media (min-width: 576px) {
             div.cv {
                 /* Subtract 1 pixel to prevent print unwanted page if content is not sufficient large */
@@ -81,7 +75,16 @@
                 height: 100%;
             }
 
+            div.canvas-side-note {
+                width: 40%;
+            }
+
             @media screen {
+                div.canvas-wrapper {
+                    min-height: 50vh;
+                    max-height: 60vh;
+                }
+
                 div.cv>aside.side-info>div.side-info-context {
                     position: sticky;
                     top: 0.5rem;
@@ -96,6 +99,11 @@
         }
 
         @media print {
+            div.canvas-wrapper {
+                min-height: fit-content;
+                max-height: fit-content;
+            }
+
             div.cv>aside.side-info {
                 position: relative;
             }
@@ -115,6 +123,7 @@
             }
         }
     </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tinycolor/1.6.0/tinycolor.min.js" integrity="sha512-AvCfbOQzCVi2ctVWF4m89jLwTn/zVPJuS7rhiKyY3zqyCdbPqtvNa0I628GJqPytbowfFjkAGOpq85E5kQc40Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/mdui/2.1.5/mdui.global.min.js" integrity="sha512-yEmvcRgn9yzgnuWrTZ1sO3VKxPF3yjqkBnOjz51zsmkbjAkOp1EwZVvRofQ666BOYhgP1hhMOwP5lOQo5Inncw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 </head>
 
@@ -189,9 +198,9 @@
                             <h6 class="card-title fw-bold fs-5">Please enable JavaScript</h6>
                             <p class="card-text">
                                 This CV integrates dynamic visual context that it requires JavaScript to render normally.
-                                <br/>
+                                <br />
                                 You see this card because JavaScript has been either disabled from browser setting
-                                or prohibited from extensions or plugins &lpar;i.e.: NoScript&rpar;. 
+                                or prohibited from extensions or plugins &lpar;i.e.: NoScript&rpar;.
                             </p>
                         </div>
                     </noscript>
@@ -211,6 +220,64 @@
                 <section class="my-2 my-lg-4 mx-0 mx-lg-4" id="skills">
                     <div class="forbid-page-breaking">
                         <h3 class="display-6 mb-2 section-title">Skills</h3>
+                        <article id="skills-program_lang">
+                            <h3 class="fs-2 fw-light">Programming languages</h3>
+                            <div class="d-flex flex-column flex-sm-row align-items-center justify-content-center">
+                                <div class="flex-grow-1 mx-0 mx-sm-2 mx-lg-4 mx-xxl-5">
+                                    <div class="canvas-wrapper">
+                                        <canvas data-cv-visual="program_lang" class="w-100 h-100"></canvas>
+                                    </div>
+                                </div>
+                                <div class="mx-0 mx-sm-4 canvas-side-note">
+                                    <ul class="list-group list-group-flush">
+                                        <b class="text-center">Level descriptions</b>
+                                        <li class="list-group-item">
+                                            <div class="d-flex flex-row justify-content-between fw-bold align-items-center">
+                                                <span class="me-3">Level</span>
+                                                <span class="flex-grow-1 align-self-end text-end">Meaning</span>
+                                            </div>
+                                        </li>
+                                        <li class="list-group-item">
+                                            <div class="d-flex flex-row justify-content-between align-items-center">
+                                                <span class="me-3">5</span>
+                                                <span class="flex-grow-1 align-self-end text-end">Proficient</span>
+                                            </div>
+                                        </li>
+                                        <li class="list-group-item">
+                                            <div class="d-flex flex-row justify-content-between align-items-center">
+                                                <span class="me-3">4</span>
+                                                <span class="flex-grow-1 align-self-end text-end">Advanced</span>
+                                            </div>
+                                        </li>
+                                        <li class="list-group-item">
+                                            <div class="d-flex flex-row justify-content-between align-items-center">
+                                                <span class="me-3">3</span>
+                                                <span class="flex-grow-1 align-self-end text-end">Intemediate</span>
+                                            </div>
+                                        </li>
+                                        <li class="list-group-item">
+                                            <div class="d-flex flex-row justify-content-between align-items-center">
+                                                <span class="me-3">2</span>
+                                                <span class="flex-grow-1 align-self-end text-end">Basic</span>
+                                            </div>
+                                        </li>
+                                        <li class="list-group-item">
+                                            <div class="d-flex flex-row justify-content-between align-items-center">
+                                                <span class="me-3">1</span>
+                                                <span class="flex-grow-1 align-self-end text-end">Marginal</span>
+                                            </div>
+                                        </li>
+                                        <li class="list-group-item">
+                                            <div class="d-flex flex-row justify-content-between align-items-center">
+                                                <span class="me-3">0</span>
+                                                <span class="flex-grow-1 align-self-end text-end">No previous experience but interested</span>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </article>
+
                     </div>
                 </section>
                 <section class="my-2 my-lg-4 mx-0 mx-lg-4" id="academic">
@@ -242,7 +309,6 @@
                                         <h5 class="card-subtitle fs-4 mb-2 text-muted">City University of Hong Kong</h5>
                                         <h5 class="card-subtitle mb-2 text-muted">
                                             Classification: &lpar;Ongoing&rpar;
-
                                         </h5>
                                         <p class="my-1">
                                             <!-- Welcome to ShittyU -->
@@ -258,7 +324,7 @@
                                                                     <span class="me-4 my-1">
                                                                         <i class="fa-solid fa-arrow-down-up-across-line fa-lg"></i>
                                                                     </span>
-                                                                    <span class="text-end">
+                                                                    <span class="text-start text-md-end flex-grow-1">
                                                                         Circuit&sol;Logic design, analysis &amp; simulate
                                                                     </span>
                                                                 </div>
@@ -269,7 +335,7 @@
                                                                 <span class="me-4 my-1">
                                                                     <i class="fa-solid fa-microchip fa-lg"></i>
                                                                 </span>
-                                                                <span class="text-end">
+                                                                <span class="text-start text-md-end flex-grow-1">
                                                                     Assembly language programming in microcomputer
                                                                 </span>
                                                             </div>
@@ -279,7 +345,7 @@
                                                                 <span class="me-4 my-1">
                                                                     <i class="fa-solid fa-puzzle-piece fa-lg"></i>
                                                                 </span>
-                                                                <span class="text-end">
+                                                                <span class="text-start text-md-end flex-grow-1">
                                                                     Data structure in procedural programming
                                                                 </span>
                                                             </div>
@@ -289,7 +355,7 @@
                                                                 <span class="me-4 my-1">
                                                                     <i class="fa-solid fa-water fa-lg"></i>
                                                                 </span>
-                                                                <span class="text-end">
+                                                                <span class="text-start text-md-end flex-grow-1">
                                                                     Simple signal processing
                                                                 </span>
                                                             </div>
@@ -299,7 +365,7 @@
                                                                 <span class="me-4 my-1">
                                                                     <i class="fa-solid fa-desktop fa-lg"></i>
                                                                 </span>
-                                                                <span class="text-end">
+                                                                <span class="text-start text-md-end flex-grow-1">
                                                                     Interaction between operating system and software
                                                                 </span>
                                                             </div>
@@ -309,7 +375,7 @@
                                                                 <span class="me-4 my-1">
                                                                     <i class="fa-solid fa-hexagon-nodes fa-lg"></i>
                                                                 </span>
-                                                                <span class="text-end">
+                                                                <span class="text-start text-md-end flex-grow-1">
                                                                     <abbr title="Artificial Intelligence">AI</abbr> modeling, training &amp; deployment
                                                                     in <abbr title="Large Language Model">LLM</abbr> &amp; Computer Vision
                                                                 </span>
@@ -320,7 +386,7 @@
                                                                 <span class="me-4 my-1">
                                                                     <i class="fa-solid fa-network-wired fa-lg"></i>
                                                                 </span>
-                                                                <span class="text-end">
+                                                                <span class="text-start text-md-end flex-grow-1">
                                                                     Internet routing &amp; network equipments configurations
                                                                 </span>
                                                             </div>
@@ -330,8 +396,8 @@
                                                                 <span class="me-4 my-1">
                                                                     <i class="fa-solid fa-user-secret fa-lg"></i>
                                                                 </span>
-                                                                <span class="text-end">
-                                                                    Basic knowledge of cybersecurity &amp; ethical hacking
+                                                                <span class="text-start text-md-end flex-grow-1">
+                                                                    Intermediate knowledge of cybersecurity w&sol; Basic ethical hacking skills
                                                                 </span>
                                                             </div>
                                                         </li>
@@ -431,7 +497,7 @@
                                                                 <span class="me-4 my-1">
                                                                     <i class="fa-brands fa-java fa-lg"></i>
                                                                 </span>
-                                                                <span class="text-end">
+                                                                <span class="text-start text-md-end flex-grow-1">
                                                                     Java programming &lpar;included but not limited to
                                                                     <abbr title="Java Platform Enterprise Edition">Java EE</abbr>
                                                                     and Android apps&rpar;
@@ -444,7 +510,7 @@
                                                             <span class="me-4 my-1">
                                                                 <i class="fa-solid fa-puzzle-piece fa-lg"></i>
                                                             </span>
-                                                            <span class="text-end">
+                                                            <span class="text-start text-md-end flex-grow-1">
                                                                 Data structure & Design pattern in
                                                                 <abbr title="Object Oriented Programming">OOP</abbr>
                                                             </span>
@@ -455,7 +521,7 @@
                                                             <span class="me-4 my-1">
                                                                 <i class="fa-brands fa-visual-studio fa-lg"></i>
                                                             </span>
-                                                            <span class="text-end">
+                                                            <span class="text-start text-md-end flex-grow-1">
                                                                 Windows .NET desktop
                                                                 <abbr title="Graphical User Interface">GUI</abbr>
                                                                 software developement
@@ -467,7 +533,7 @@
                                                             <span class="me-4 my-1">
                                                                 <i class="fa-solid fa-database fa-lg"></i>
                                                             </span>
-                                                            <span class="text-end">
+                                                            <span class="text-start text-md-end flex-grow-1">
                                                                 <abbr title="Structured Query Language">SQL</abbr>
                                                                 &amp;
                                                                 <abbr title="Relational Database Management System">RDBMS</abbr>
@@ -480,7 +546,7 @@
                                                             <span class="me-4 my-1">
                                                                 <i class="fa-solid fa-earth-asia fa-lg"></i>
                                                             </span>
-                                                            <span class="text-end">
+                                                            <span class="text-start text-md-end flex-grow-1">
                                                                 Fundamental networking &amp; Internet and multimedia application software development
                                                             </span>
                                                         </div>
@@ -490,7 +556,7 @@
                                                             <span class="me-4 my-1">
                                                                 <i class="fa-solid fa-server fa-lg"></i>
                                                             </span>
-                                                            <span class="text-end">
+                                                            <span class="text-start text-md-end flex-grow-1">
                                                                 Domained directory service management &lpar;i.e.: Active Directory&rpar;
                                                             </span>
                                                         </div>
@@ -551,7 +617,7 @@
                                                                 <span class="me-4 my-1">
                                                                     <i class="fa-solid fa-bezier-curve fa-lg"></i>
                                                                 </span>
-                                                                <span class="text-end">Vector graphic drawing</span>
+                                                                <span class="text-start text-md-end flex-grow-1">Vector graphic drawing</span>
                                                             </div>
                                                         </li>
                                                     </div>
@@ -560,7 +626,7 @@
                                                             <span class="me-4 my-1">
                                                                 <i class="fa-solid fa-file-image fa-lg"></i>
                                                             </span>
-                                                            <span class="text-end">
+                                                            <span class="text-start text-md-end flex-grow-1">
                                                                 Image editing &amp; Animation frames producing
                                                             </span>
                                                         </div>
@@ -570,7 +636,7 @@
                                                             <span class="me-4 my-1">
                                                                 <i class="fa-solid fa-file-video fa-lg"></i>
                                                             </span>
-                                                            <span class="text-end">
+                                                            <span class="text-start text-md-end flex-grow-1">
                                                                 Advance video editing &lpar;i.e.: Chroma key&rpar;
                                                             </span>
                                                         </div>
@@ -580,7 +646,7 @@
                                                             <span class="me-4 my-1">
                                                                 <i class="fa-solid fa-microphone-lines fa-lg"></i>
                                                             </span>
-                                                            <span class="text-end">Dubbing</span>
+                                                            <span class="text-start text-md-end flex-grow-1">Dubbing</span>
                                                         </div>
                                                     </li>
                                                     <li class="list-group-item">
@@ -588,7 +654,7 @@
                                                             <span class="me-4 my-1">
                                                                 <i class="fa-solid fa-arrow-pointer fa-lg"></i>
                                                             </span>
-                                                            <span class="text-end">
+                                                            <span class="text-start text-md-end flex-grow-1">
                                                                 Drag &amp; Drop programming w&sol; Event handling
                                                             </span>
                                                         </div>
@@ -632,41 +698,41 @@
                                     <div class="forbid-page-breaking">
                                         <h5 class="card-subtitle mb-2 text-muted">Classification:</h5>
                                         <div class="row">
-                                            <div class="col-12 col-md-9 col-xl-6">
+                                            <div class="col-12 col-sm-10 col-lg-6 col-xxl-4">
                                                 <ul class="list-group list-group-flush m-2">
                                                     <li class="list-group-item">
                                                         <div class="d-flex flex-row justify-content-between text-muted fw-bold">
-                                                            <span class="me-3">Subjects</span>
+                                                            <span class="me-3 flex-grow-1">Subjects</span>
                                                             <span class="text-end">Grade</span>
                                                         </div>
                                                     </li>
                                                     <li class="list-group-item">
                                                         <div class="d-flex flex-row justify-content-between text-muted">
-                                                            <span class="me-3">Chinese</span>
+                                                            <span class="me-3 flex-grow-1">Chinese</span>
                                                             <span class="text-end">2</span>
                                                         </div>
                                                     </li>
                                                     <li class="list-group-item">
                                                         <div class="d-flex flex-row justify-content-between text-muted">
-                                                            <span class="me-3">English</span>
+                                                            <span class="me-3 flex-grow-1">English</span>
                                                             <span class="text-end">2</span>
                                                         </div>
                                                     </li>
                                                     <li class="list-group-item">
                                                         <div class="d-flex flex-row justify-content-between text-muted">
-                                                            <span class="me-3">Mathmatic &lpar;Compulsory&rpar;</span>
+                                                            <span class="me-3 flex-grow-1">Mathmatic &lpar;Compulsory&rpar;</span>
                                                             <span class="text-end">3</span>
                                                         </div>
                                                     </li>
                                                     <li class="list-group-item">
                                                         <div class="d-flex flex-row justify-content-between text-muted">
-                                                            <span class="me-3">Liberal Studies</span>
+                                                            <span class="me-3 flex-grow-1">Liberal Studies</span>
                                                             <span class="text-end">3</span>
                                                         </div>
                                                     </li>
                                                     <li class="list-group-item">
                                                         <div class="d-flex flex-row justify-content-between text-muted">
-                                                            <span class="me-3">
+                                                            <span class="me-3 flex-grow-1">
                                                                 <abbr title="Combine">Comb.</abbr>
                                                                 science
                                                                 &lpar;<abbr title="chemistry">chem.</abbr>
@@ -678,7 +744,7 @@
                                                     </li>
                                                     <li class="list-group-item">
                                                         <div class="d-flex flex-row justify-content-between text-muted">
-                                                            <span class="me-3">Physics</span>
+                                                            <span class="me-3 flex-grow-1">Physics</span>
                                                             <span class="text-end">3</span>
                                                         </div>
                                                     </li>
@@ -773,7 +839,153 @@
         })();
     </script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.6.2/chart.umd.min.js" integrity="sha512-yimJPlA2LwcTVkyKcDs3Xa5/6NNIeyMJeqmKWu6ExzL1I2Xf/BsISw9cVQWiu4jQR2dnbYV6g2O3/jZ1qIUaKQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script></script>
+    <script>
+        "use strict";
+
+        async function onGettingRequest(url) {
+            const resp = await fetch(url, {
+                method: "GET"
+            });
+
+            if (!resp.ok) {
+                throw Error(`Response status: ${resp.status} ${resp.statusText}`);
+            }
+
+            return resp;
+        }
+
+        const skills = onGettingRequest("https://osp.rk0cc.xyz/assets/cv_skills.json").then(resp => resp.json())
+            .then(Object.freeze);
+
+        (async function (programLang) {
+            //const chartCanvasCtx = document.querySelector('canvas[data-cv-visual="program_lang_complete"]')
+            //    .getContext("2d");
+            const printChartCanvasCtx = document.querySelector('canvas[data-cv-visual="program_lang"]')
+                .getContext("2d");
+
+            try {
+                const ghLangColour = await onGettingRequest("https://raw.githubusercontent.com/ozh/github-colors/refs/heads/master/colors.json").then(resp => resp.json());
+                const resolvedProgLang = await programLang;
+
+                console.log({
+                    lang_prop: ghLangColour,
+                    grade: resolvedProgLang.score
+                });
+
+                function languagePaletteSelector(languageName) {
+                    try {
+                        let colourHex = ghLangColour[languageName]?.color;
+
+                        if (!colourHex) {
+                            throw Error(`Cannot obtain property of ${languageName}`);
+                        }
+
+                        return colourHex;
+                    } catch (e) {
+                        return "#FFFFFF";
+                    }
+                }
+
+                function concreteChartData(candidateLanguage) {
+                    let appliedLabels = [];
+                    let appliedData = [];
+
+                    if (candidateLanguage === null) {
+                        appliedLabels = Object.keys(resolvedProgLang.score);
+                        appliedData = Object.values(resolvedProgLang.score);
+                    } else {
+                        for (const [langName, scoreValue] of Object.entries(resolvedProgLang.score)) {
+                            if (!candidateLanguage.includes(langName)) {
+                                continue;
+                            }
+
+                            appliedLabels.push(langName);
+                            appliedData.push(scoreValue);
+                        }
+                    }
+
+                    return {
+                        labels: appliedLabels,
+                        datasets: [{
+                            label: "Programming languages",
+                            data: appliedData,
+                            backgroundColor: appliedLabels.map(function (name) {
+                                let tc = tinycolor(languagePaletteSelector(name));
+                                tc.setAlpha(0.8);
+                                return tc.toRgbString();
+                            }),
+                            borderColor: Array(appliedLabels.length).fill("rgb(0, 0, 0)")
+                        }]
+                    };
+                }
+
+                /*
+                const chartData = {
+                    labels: Object.keys(resolvedProgLang.score),
+                    datasets: [{
+                        label: "Programming languages",
+                        data: Object.values(resolvedScore),
+                        backgroundColor: Object.keys(resolvedScore).map(function (name) {
+                            let tc = tinycolor(languagePaletteSelector(name));
+                            tc.setAlpha(0.8);
+                            return tc.toRgbString();
+                        }),
+                        borderColor: Array(Object.keys(resolvedScore).length).fill("rgb(0, 0, 0)")
+                    }]
+                }
+                */
+                const chartScaling = {
+                    min: 0,
+                    max: 5,
+                    ticks: {
+                        stepSize: 1
+                    }
+                };
+
+                const commonChartOptions = {
+                    elements: {
+                        bar: {
+                            borderWidth: 2
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                };
+
+                /*new Chart(chartCanvasCtx, {
+                    type: "bar",
+                    data: concreteChartData(null),
+                    options: {
+                        indexAxis: 'x',
+                        scales: {
+                            y: chartScaling
+                        },
+                        ...commonChartOptions
+                    }
+                });*/
+
+                new Chart(printChartCanvasCtx, {
+                    type: "bar",
+                    data: concreteChartData(resolvedProgLang.printable),
+                    options: {
+                        indexAxis: 'y',
+                        scales: {
+                            x: chartScaling
+                        },
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        ...commonChartOptions
+                    }
+                });
+            } catch (e) {
+                console.error(e);
+                return null;
+            }
+        })(skills.then(s => s.program_lang));
+    </script>
 </body>
 
 </html>
