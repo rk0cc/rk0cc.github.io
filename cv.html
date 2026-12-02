@@ -128,6 +128,23 @@
 </head>
 
 <body>
+    <!-- Dialogs should be dismissed automically if no longer fulfill requirment of lg breakpoints -->
+    <mdui-dialog close-on-esc fullscreen data-cv-desktop-only-view="program_lang_full" class="print-hide">
+        <div class="d-flex flex-row align-items-center justify-content-between px-4 sticky-top dialog-title-bar">
+            <div class="flex-grow-1">
+                <h3 class="display-6">Completed views of programming language skills</h3>
+            </div>
+            <div class="flex-grow-0">
+                <mdui-button-icon class="close-dialog">
+                    <mdui-icon name="close" style="font-size: 2rem;"></mdui-icon>
+                </mdui-button-icon>
+            </div>
+        </div>
+        <div class="m-2 p-2 bg-white" style="height: 75dvh;">
+            <canvas class="w-100" data-cv-visual="program_lang_complete"></canvas>
+        </div>
+    </mdui-dialog>
+    <!-- End of dialogs -->
     <nav class="navbar fixed-bottom">
         <div class="container-fluid d-flex justify-content-between">
             <a class="btn btn-secondary" href="index.html">Back</a>
@@ -192,6 +209,7 @@
         </aside>
         <div class="cv-context-container">
             <article class="my-1 mx-3">
+                <!-- Notice, not exported in print view -->
                 <div class="print-hide">
                     <noscript>
                         <div class="card text-bg-danger m-4 p-4">
@@ -217,13 +235,14 @@
                     </div>
                     <hr />
                 </div>
+                <!-- End notice -->
                 <section class="my-2 my-lg-4 mx-0 mx-lg-4" id="skills">
                     <div class="forbid-page-breaking">
                         <h3 class="display-6 mb-2 section-title">Skills</h3>
                         <article id="skills-program_lang">
                             <h3 class="fs-2 fw-light">Programming languages</h3>
                             <div class="d-flex flex-column flex-sm-row align-items-center justify-content-center">
-                                <div class="flex-grow-1 mx-0 mx-sm-2 mx-lg-4 mx-xxl-5">
+                                <div class="flex-grow-1 mx-3 mx-sm-0 mx-md-2 mx-lg-4 mx-xxl-5">
                                     <div class="canvas-wrapper">
                                         <canvas data-cv-visual="program_lang" class="w-100 h-100"></canvas>
                                     </div>
@@ -275,6 +294,11 @@
                                         </li>
                                     </ul>
                                 </div>
+                            </div>
+                            <div class="w-100 print-hide d-none d-lg-block text-center m-2">
+                                <mdui-button data-cv-desktop-only-view="program_lang_full">
+                                    <span class="fs-5 m-2 fw-normal">Expand views</span>
+                                </mdui-button>
                             </div>
                         </article>
 
@@ -441,7 +465,7 @@
                                             applying admissions to authentic universities when an offer from the
                                             low-recognisable university was received that I discarded it due to
                                             doubt of my ability.
-                                            <!-- 鯨魚不是魚嗎？公大不是大學嗎？ -->
+                                            <!-- 鯨魚唔係魚呀？OU唔係U呀？ -->
                                         </p>
                                         <p class="my-1 text-muted">
                                             Meanwhile, &quot;rk0cc&quot; has been debuted as open-source developer as a
@@ -858,13 +882,14 @@
             .then(Object.freeze);
 
         (async function (programLang) {
-            //const chartCanvasCtx = document.querySelector('canvas[data-cv-visual="program_lang_complete"]')
-            //    .getContext("2d");
+            const chartCanvasCtx = document.querySelector('canvas[data-cv-visual="program_lang_complete"]')
+                .getContext("2d");
             const printChartCanvasCtx = document.querySelector('canvas[data-cv-visual="program_lang"]')
                 .getContext("2d");
 
             try {
-                const ghLangColour = await onGettingRequest("https://raw.githubusercontent.com/ozh/github-colors/refs/heads/master/colors.json").then(resp => resp.json());
+                const ghLangColour = await onGettingRequest("https://raw.githubusercontent.com/ozh/github-colors/refs/heads/master/colors.json").then(resp => resp.json())
+                    .then(Object.freeze);
                 const resolvedProgLang = await programLang;
 
                 console.log({
@@ -919,21 +944,6 @@
                     };
                 }
 
-                /*
-                const chartData = {
-                    labels: Object.keys(resolvedProgLang.score),
-                    datasets: [{
-                        label: "Programming languages",
-                        data: Object.values(resolvedScore),
-                        backgroundColor: Object.keys(resolvedScore).map(function (name) {
-                            let tc = tinycolor(languagePaletteSelector(name));
-                            tc.setAlpha(0.8);
-                            return tc.toRgbString();
-                        }),
-                        borderColor: Array(Object.keys(resolvedScore).length).fill("rgb(0, 0, 0)")
-                    }]
-                }
-                */
                 const chartScaling = {
                     min: 0,
                     max: 5,
@@ -952,33 +962,59 @@
                         legend: {
                             display: false
                         }
-                    }
+                    },
+                    font: {
+                        family: "'Roboto', sans-serif"
+                    },
+                    responsive: true,
+                    maintainAspectRatio: false
                 };
 
-                /*new Chart(chartCanvasCtx, {
-                    type: "bar",
-                    data: concreteChartData(null),
-                    options: {
-                        indexAxis: 'x',
-                        scales: {
-                            y: chartScaling
-                        },
-                        ...commonChartOptions
-                    }
-                });*/
+                document.fonts.ready.then(function () {
+                    // Instant render printable bar chart
+                    new Chart(printChartCanvasCtx, {
+                        type: "bar",
+                        data: concreteChartData(resolvedProgLang.printable),
+                        options: {
+                            indexAxis: 'y',
+                            scales: {
+                                x: chartScaling
+                            },
+                            ...commonChartOptions
+                        }
+                    });
 
-                new Chart(printChartCanvasCtx, {
-                    type: "bar",
-                    data: concreteChartData(resolvedProgLang.printable),
-                    options: {
-                        indexAxis: 'y',
-                        scales: {
-                            x: chartScaling
-                        },
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        ...commonChartOptions
-                    }
+                    // Render completed chart, which hide in dialog that it only visible in desktop view
+                    new Chart(chartCanvasCtx, {
+                        type: "bar",
+                        data: concreteChartData(null),
+                        options: {
+                            indexAxis: 'x',
+                            scales: {
+                                y: chartScaling
+                            },
+                            ...commonChartOptions
+                        }
+                    });
+
+                    const dialogBtn = document.querySelector('mdui-button[data-cv-desktop-only-view="program_lang_full"]');
+                    const dialogElement = document.querySelector('mdui-dialog[data-cv-desktop-only-view="program_lang_full"]');
+
+                    dialogBtn.addEventListener("click", function () {
+                        dialogElement.open = window.matchMedia('(min-width: 992px)').matches;
+                    });
+
+                    dialogElement.querySelector('mdui-button-icon.close-dialog')
+                        .addEventListener("click", function () {
+                            dialogElement.open = false;
+                        });
+
+                    window.addEventListener("resize", function () {
+                        // Dismiss the dialog if unsatified lg breakpoints
+                        if (dialogElement.open && !window.matchMedia('(min-width: 992px)').matches) {
+                            dialogElement.open = false;
+                        }
+                    });
                 });
             } catch (e) {
                 console.error(e);
