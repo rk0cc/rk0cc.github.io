@@ -121,6 +121,16 @@
             div.cv>aside.side-info a.media-link {
                 text-decoration: none;
             }
+
+            div.cv>div.cv-context-container h1,
+            div.cv>div.cv-context-container h2,
+            div.cv>div.cv-context-container h3,
+            div.cv>div.cv-context-container h4,
+            div.cv>div.cv-context-container h5,
+            div.cv>div.cv-context-container h6 {
+                break-before: avoid-page !important;
+                break-after: avoid-page !important;
+            }
         }
     </style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tinycolor/1.6.0/tinycolor.min.js" integrity="sha512-AvCfbOQzCVi2ctVWF4m89jLwTn/zVPJuS7rhiKyY3zqyCdbPqtvNa0I628GJqPytbowfFjkAGOpq85E5kQc40Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -295,14 +305,142 @@
                                     </ul>
                                 </div>
                             </div>
-                            <div class="w-100 print-hide d-none d-lg-block text-center m-2">
-                                <mdui-button data-cv-desktop-only-view="program_lang_full">
-                                    <span class="fs-5 m-2 fw-normal">Expand chart</span>
-                                </mdui-button>
+                            <!-- Expand skill level charts -->
+                            <div class="w-100 print-hide d-block text-center m-2">
+                                <div class="d-none d-lg-block">
+                                    <mdui-button data-cv-desktop-only-view="program_lang_full">
+                                        <span class="fs-5 m-2 fw-normal">Expand chart</span>
+                                    </mdui-button>
+                                </div>
+                                <div class="d-block d-lg-none">
+                                    <p class="fs-4 fw-light mx-2 mx-md-5 my-4">
+                                        Uses desktop to review all <span data-cv-placeholder="program_lang_count"></span> languages that I am interested in
+                                    </p>
+                                </div>
                             </div>
+                            <!-- End expand skill level charts -->
                         </article>
-
                     </div>
+                    <article id="skills-software" class="skills-grid colourise-print-background">
+                        <h3 class="fs-2 fw-light">Software</h3>
+                        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 mx-2 mx-sm-0 my-2">
+                            <div class="col my-2">
+                                <div class="card">
+                                    <h5 class="card-header">Developer Tools</h5>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item">
+                                            <h6 class="fs-5 fw-medium">IDE</h6>
+                                            <ul class="list-group list-group-flush">
+                                                <li class="list-group-item">Visual Studio &lpar;include Code&rpar;</li>
+                                                <li class="list-group-item">JetBrains&apos; products</li>
+                                                <li class="list-group-item">Android Studio</li>
+                                            </ul>
+                                        </li>
+                                        <li class="list-group-item">
+                                            <h6 class="fs-5 fw-medium">Packages manager</h6>
+                                            <ul class="list-group list-group-flush">
+                                                <li class="list-group-item">Apache Maven</li>
+                                                <li class="list-group-item">vcpkg</li>
+                                            </ul>
+                                        </li>
+                                        <li class="list-group-item">Git</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col my-2">
+                                <div class="card">
+                                    <h5 class="card-header">Virtualisation</h5>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item">
+                                            <h6 class="fs-5 fw-medium">Virtual machine</h6>
+                                            <ul class="list-group list-group-flush">
+                                                <li class="list-group-item">Hyper&ndash;V</li>
+                                                <li class="list-group-item"><code>virt&ndash;manager</code> &lpar;QEMU&rpar;</li>
+                                                <li class="list-group-item">VirtualBox</li>
+                                                <li class="list-group-item">Windows Subsystem of Linux</li>
+                                            </ul>
+                                        </li>
+                                        <li class="list-group-item">
+                                            <h6 class="fs-5 fw-medium">Containerisation</h6>
+                                            <ul class="list-group list-group-flush">
+                                                <li class="list-group-item">Docker</li>
+                                                <li class="list-group-item">Podman</li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col my-2">
+                                <div class="card">
+                                    <h5 class="card-header">Operating system</h5>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item">Windows</li>
+                                        <li class="list-group-item">
+                                            <h6 class="fs-5 fw-medium">Linux</h6>
+                                            <ul class="list-group list-group-flush">
+                                                <li class="list-group-item">Debian based distros &lpar;e.g., Ubuntu, Kali Linux&rpar;</li>
+                                                <li class="list-group-item">OpenWRT</li>
+                                                <li class="list-group-item">Android</li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col my-2">
+                                <div class="card">
+                                    <h5 class="card-header">Documentations</h5>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item">Microsoft Office</li>
+                                        <li class="list-group-item">Libreoffice</li>
+                                        <li class="list-group-item">Google workspace</li>
+                                        <li class="list-group-item">Canva</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col my-2">
+                                <div class="card">
+                                    <h5 class="card-header">Prototyping</h5>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item">Figma</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col my-2">
+                                <div class="card">
+                                    <h5 class="card-header">CAD &amp; Simulators</h5>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item">KiCad</li>
+                                        <li class="list-group-item">LTSpice</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    <article id="skills-hardware" class="skills-grid colourise-print-background">
+                        <h3 class="fs-2 fw-light">Hardware</h3>
+                        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 mx-2 mx-sm-0 my-2">
+                            <div class="col my-2">
+                                <div class="card">
+                                    <h5 class="card-header">Embedded system</h5>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item">Raspberry Pi</li>
+                                        <li class="list-group-item">BBC micro&colon;bit</li>
+                                        <li class="list-group-item">Arduino</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col my-2">
+                                <div class="card">
+                                    <h5 class="card-header">Building circuits&sol;Wiring</h5>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item">Breadboard</li>
+                                        <li class="list-group-item">Solidering</li>
+                                        <li class="list-group-item">RJ45 Ethernet jack wiring</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
                 </section>
                 <section class="my-2 my-lg-4 mx-0 mx-lg-4" id="academic">
                     <div class="forbid-page-breaking">
@@ -555,6 +693,16 @@
                                                     <li class="list-group-item">
                                                         <div class="d-flex align-items-center justify-content-between">
                                                             <span class="me-4 my-1">
+                                                                <i class="fa-solid fa-window-maximize fa-lg"></i>
+                                                            </span>
+                                                            <span class="text-start text-md-end flex-grow-1">
+                                                                Human&ndash;computer interaction
+                                                            </span>
+                                                        </div>
+                                                    </li>
+                                                    <li class="list-group-item">
+                                                        <div class="d-flex align-items-center justify-content-between">
+                                                            <span class="me-4 my-1">
                                                                 <i class="fa-solid fa-database fa-lg"></i>
                                                             </span>
                                                             <span class="text-start text-md-end flex-grow-1">
@@ -571,7 +719,7 @@
                                                                 <i class="fa-solid fa-earth-asia fa-lg"></i>
                                                             </span>
                                                             <span class="text-start text-md-end flex-grow-1">
-                                                                Fundamentals of networking and Internet or multimedia application software development
+                                                                Fundamentals of networking and multimedia application software development
                                                             </span>
                                                         </div>
                                                     </li>
@@ -840,7 +988,6 @@
             </div>
         </div>
     </div>
-
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/js/bootstrap.bundle.min.js" integrity="sha512-HvOjJrdwNpDbkGJIG2ZNqDlVqMo77qbs4Me4cah0HoDrfhrbA+8SBlZn1KrvAQw7cILLPFJvdwIgphzQmMm+Pw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/js/all.min.js" integrity="sha512-2+f4MxT8KwN4tUzw6/hv9kxKiix603S9kmBcix+0y0dBhd6zdaPOV1Thf1DM886pFZG+cAtmshBi8UBpo6m3JA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script>
@@ -886,140 +1033,163 @@
                 .getContext("2d");
             const printChartCanvasCtx = document.querySelector('canvas[data-cv-visual="program_lang"]')
                 .getContext("2d");
+            const progLangCountDOM = document.querySelector('span[data-cv-placeholder="program_lang_count"]');
+
+            let ghLangColour;
+            let resolvedProgLang;
+
+            function languagePaletteSelector(languageName) {
+                try {
+                    let colourHex = ghLangColour[languageName]?.color;
+
+                    if (!colourHex) {
+                        throw Error(`Cannot obtain property of ${languageName}`);
+                    }
+
+                    return colourHex;
+                } catch (e) {
+                    return "#FFFFFF";
+                }
+            }
+
+            function concreteChartData(candidateLanguage) {
+                let appliedLabels = [];
+                let appliedData = [];
+
+                if (candidateLanguage === null) {
+                    appliedLabels = Object.keys(resolvedProgLang.score);
+                    appliedData = Object.values(resolvedProgLang.score);
+                } else {
+                    for (const [langName, scoreValue] of Object.entries(resolvedProgLang.score)) {
+                        if (!candidateLanguage.includes(langName)) {
+                            continue;
+                        }
+
+                        appliedLabels.push(langName);
+                        appliedData.push(scoreValue);
+                    }
+                }
+
+                return {
+                    labels: appliedLabels,
+                    datasets: [{
+                        label: "Programming languages",
+                        data: appliedData,
+                        backgroundColor: appliedLabels.map(function (name) {
+                            let tc = tinycolor(languagePaletteSelector(name));
+                            tc.setAlpha(0.8);
+                            return tc.toRgbString();
+                        }),
+                        borderColor: Array(appliedLabels.length).fill("rgb(0, 0, 0)")
+                    }]
+                };
+            }
 
             try {
-                const ghLangColour = await onGettingRequest("https://raw.githubusercontent.com/ozh/github-colors/refs/heads/master/colors.json").then(resp => resp.json())
+                ghLangColour = await onGettingRequest("https://raw.githubusercontent.com/ozh/github-colors/refs/heads/master/colors.json").then(resp => resp.json())
                     .then(Object.freeze);
-                const resolvedProgLang = await programLang;
-
-                console.log({
-                    lang_prop: ghLangColour,
-                    grade: resolvedProgLang.score
-                });
-
-                function languagePaletteSelector(languageName) {
-                    try {
-                        let colourHex = ghLangColour[languageName]?.color;
-
-                        if (!colourHex) {
-                            throw Error(`Cannot obtain property of ${languageName}`);
-                        }
-
-                        return colourHex;
-                    } catch (e) {
-                        return "#FFFFFF";
-                    }
-                }
-
-                function concreteChartData(candidateLanguage) {
-                    let appliedLabels = [];
-                    let appliedData = [];
-
-                    if (candidateLanguage === null) {
-                        appliedLabels = Object.keys(resolvedProgLang.score);
-                        appliedData = Object.values(resolvedProgLang.score);
-                    } else {
-                        for (const [langName, scoreValue] of Object.entries(resolvedProgLang.score)) {
-                            if (!candidateLanguage.includes(langName)) {
-                                continue;
-                            }
-
-                            appliedLabels.push(langName);
-                            appliedData.push(scoreValue);
-                        }
-                    }
-
-                    return {
-                        labels: appliedLabels,
-                        datasets: [{
-                            label: "Programming languages",
-                            data: appliedData,
-                            backgroundColor: appliedLabels.map(function (name) {
-                                let tc = tinycolor(languagePaletteSelector(name));
-                                tc.setAlpha(0.8);
-                                return tc.toRgbString();
-                            }),
-                            borderColor: Array(appliedLabels.length).fill("rgb(0, 0, 0)")
-                        }]
-                    };
-                }
-
-                const chartScaling = {
-                    min: 0,
-                    max: 5,
-                    ticks: {
-                        stepSize: 1
-                    }
-                };
-
-                const commonChartOptions = {
-                    elements: {
-                        bar: {
-                            borderWidth: 2
-                        }
-                    },
-                    plugins: {
-                        legend: {
-                            display: false
-                        }
-                    },
-                    font: {
-                        family: "'Roboto', sans-serif"
-                    },
-                    responsive: true,
-                    maintainAspectRatio: false
-                };
-
-                document.fonts.ready.then(function () {
-                    // Instant render printable bar chart
-                    new Chart(printChartCanvasCtx, {
-                        type: "bar",
-                        data: concreteChartData(resolvedProgLang.printable),
-                        options: {
-                            indexAxis: 'y',
-                            scales: {
-                                x: chartScaling
-                            },
-                            ...commonChartOptions
-                        }
-                    });
-
-                    // Render completed chart, which hide in dialog that it only visible in desktop view
-                    new Chart(chartCanvasCtx, {
-                        type: "bar",
-                        data: concreteChartData(null),
-                        options: {
-                            indexAxis: 'x',
-                            scales: {
-                                y: chartScaling
-                            },
-                            ...commonChartOptions
-                        }
-                    });
-
-                    const dialogBtn = document.querySelector('mdui-button[data-cv-desktop-only-view="program_lang_full"]');
-                    const dialogElement = document.querySelector('mdui-dialog[data-cv-desktop-only-view="program_lang_full"]');
-
-                    dialogBtn.addEventListener("click", function () {
-                        dialogElement.open = window.matchMedia('(min-width: 992px)').matches;
-                    });
-
-                    dialogElement.querySelector('mdui-button-icon.close-dialog')
-                        .addEventListener("click", function () {
-                            dialogElement.open = false;
-                        });
-
-                    window.addEventListener("resize", function () {
-                        // Dismiss the dialog when the viewport no longer satisfies the lg breakpoint
-                        if (dialogElement.open && !window.matchMedia('(min-width: 992px)').matches) {
-                            dialogElement.open = false;
-                        }
-                    });
-                });
+                resolvedProgLang = await programLang;
             } catch (e) {
+                progLangCountDOM.parentElement.remove();
                 console.error(e);
-                return null;
+                return;
             }
+
+            console.log({
+                lang_prop: ghLangColour,
+                grade: resolvedProgLang.score
+            });
+
+            const dialogBtn = document.querySelector('mdui-button[data-cv-desktop-only-view="program_lang_full"]');
+            const dialogElement = document.querySelector('mdui-dialog[data-cv-desktop-only-view="program_lang_full"]');
+
+            dialogBtn.addEventListener("click", function () {
+                dialogElement.open = window.matchMedia('(min-width: 992px)').matches;
+            });
+
+            dialogElement.querySelector('mdui-button-icon.close-dialog')
+                .addEventListener("click", function () {
+                    dialogElement.open = false;
+                });
+
+            window.addEventListener("resize", function () {
+                // Dismiss the dialog when the viewport no longer satisfies the lg breakpoint
+                if (dialogElement.open && !window.matchMedia('(min-width: 992px)').matches) {
+                    dialogElement.open = false;
+                }
+            });
+
+            let progLangCount = Object.keys(resolvedProgLang.score).length;
+            progLangCountDOM.appendChild(document.createTextNode(`${progLangCount}`));
+
+            const chartScaling = {
+                min: 0,
+                max: 5,
+                ticks: {
+                    stepSize: 1
+                }
+            };
+
+            const commonChartOptions = {
+                elements: {
+                    bar: {
+                        borderWidth: 2
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                font: {
+                    family: "'Roboto', sans-serif"
+                },
+                responsive: true,
+                maintainAspectRatio: false
+            };
+
+            document.fonts.ready.then(function () {
+                // Instant render printable bar chart
+                const printChart = new Chart(printChartCanvasCtx, {
+                    type: "bar",
+                    data: concreteChartData(resolvedProgLang.printable),
+                    options: {
+                        indexAxis: 'y',
+                        scales: {
+                            x: chartScaling
+                        },
+                        ...commonChartOptions
+                    }
+                });
+
+                /*
+                    Chart.js always scramble layouts when using responsive design,
+                    and it doesn't matter medias is on screen or print.
+
+                    🖕
+                */
+
+                window.addEventListener('beforeprint', function () {
+                    printChart.resize(600, 350);
+                });
+
+                window.addEventListener('afterprint', function () {
+                    printChart.resize();
+                });
+
+                // Render completed chart, which hide in dialog that it only visible in desktop view
+                new Chart(chartCanvasCtx, {
+                    type: "bar",
+                    data: concreteChartData(null),
+                    options: {
+                        indexAxis: 'x',
+                        scales: {
+                            y: chartScaling
+                        },
+                        ...commonChartOptions
+                    }
+                });
+            });
         })(skills.then(s => s.program_lang));
     </script>
 </body>
