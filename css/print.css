@@ -1,5 +1,5 @@
 .show-when-print {
-    display: none;
+    display: none !important;
 }
 
 @media print {

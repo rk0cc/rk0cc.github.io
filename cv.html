@@ -21,7 +21,7 @@
             }
 
             html {
-                font-size: 10px !important;
+                font-size: 11px !important;
             }
         }
 
@@ -114,22 +114,12 @@
                 left: 0;
                 right: 0;
                 top: calc(100% - 1px);
-                height: 100vh;
+                height: calc(101vh + 1px);
                 background-color: var(--m-primary-fixed);
             }
 
             div.cv>aside.side-info a.media-link {
                 text-decoration: none;
-            }
-
-            div.cv>div.cv-context-container h1,
-            div.cv>div.cv-context-container h2,
-            div.cv>div.cv-context-container h3,
-            div.cv>div.cv-context-container h4,
-            div.cv>div.cv-context-container h5,
-            div.cv>div.cv-context-container h6 {
-                break-before: avoid-page !important;
-                break-after: avoid-page !important;
             }
         }
     </style>
@@ -321,7 +311,7 @@
                             <!-- End expand skill level charts -->
                         </article>
                     </div>
-                    <article id="skills-software" class="skills-grid colourise-print-background">
+                    <article id="skills-software" class="skills-grid colourise-print-background forbid-page-breaking">
                         <h3 class="fs-2 fw-light">Software</h3>
                         <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 mx-2 mx-sm-0 my-2">
                             <div class="col my-2">
@@ -416,7 +406,7 @@
                             </div>
                         </div>
                     </article>
-                    <article id="skills-hardware" class="skills-grid colourise-print-background">
+                    <article id="skills-hardware" class="skills-grid colourise-print-background forbid-page-breaking">
                         <h3 class="fs-2 fw-light">Hardware</h3>
                         <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 mx-2 mx-sm-0 my-2">
                             <div class="col my-2">
@@ -971,6 +961,62 @@
                 <section class="my-2 my-lg-4 mx-0 mx-lg-4" id="notable_proj">
                     <div class="forbid-page-breaking">
                         <h3 class="display-6 mb-2 section-title">Notable projects</h3>
+                        <div class="row row-cols-1 row-cols-lg-2">
+                            <div class="col my-2">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h4 class="card-title fs-3 mb-2">superuser</h4>
+                                        <h5 class="card-subtitle mb-2">Detect Dart&sol;Flutter program is running in elevated permissions</h5>
+                                        <p class="card-text">
+                                            A Dart package for verifying superuser permission before proceeding system configurations.
+                                            It involves system call for extracting user identity who executes the program, verify
+                                            eligibility of performing permission elevations and determine current session is executed
+                                            with elevated privilege.
+                                            <br />
+                                            This package only designed for classifying superuser permission by inspecting user joined groups,
+                                            which contain the corresponded group that it reflects capability of triggering privilege elevation
+                                            in local machines only. Expected behaviours in domain&ndash;joined machines &lpar;like Active Directory&rpar;
+                                            still be unconcluded.
+                                        </p>
+                                        <div class="project-link">
+                                            <hr />
+                                            <div class="print-hide d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-evenly">
+                                                <a class="btn btn-primary my-2" href="https://pub.dev/packages/superuser">Package information in pub.dev</a>
+                                                <a class="btn btn-primary my-2" href="https://github.com/rk0cc/superuser">Source code</a>
+                                            </div>
+                                            <div class="show-when-print">
+                                                <p>Package information&colon; <a href="https://pub.dev/packages/superuser">https://pub.dev/packages/superuser</a></p>
+                                                <p>Source code&colon; <a href="https://github.com/rk0cc/superuser">https://github.com/rk0cc/superuser</a></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col my-2">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h4 class="card-title fs-3 mb-2">device_vendor_info</h4>
+                                        <h5 class="card-subtitle mb-2">Extract hardware informations in Dart</h5>
+                                        <p class="card-text">
+                                            Read device vendor information &lpar;BIOS, motherboard and product&rpar; along with detection of
+                                            virtualisation technologies in Dart program that it enables developers constraint which devices
+                                            are eligable to be executed by inspecting manufacturer and&sol;or status of virtualisation.
+                                        </p>
+                                        <div class="project-link">
+                                            <hr />
+                                            <div class="print-hide d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-evenly">
+                                                <a class="btn btn-primary my-2" href="https://pub.dev/packages/device_vendor_info">Package information in pub.dev</a>
+                                                <a class="btn btn-primary my-2" href="https://github.com/rk0cc/device_vendor_info">Source code</a>
+                                            </div>
+                                            <div class="show-when-print">
+                                                <p>Package information&colon; <a href="https://pub.dev/packages/device_vendor_info">https://pub.dev/packages/device_vendor_info</a></p>
+                                                <p>Source code&colon; <a href="https://github.com/rk0cc/device_vendor_info">https://github.com/rk0cc/device_vendor_info</a></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </section>
             </article>
